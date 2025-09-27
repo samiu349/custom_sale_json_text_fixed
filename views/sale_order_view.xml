@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_order_form_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.analytic.header</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Insert right after payment_term_id -->
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="header_analytic_distribution" widget="analytic_distribution"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
